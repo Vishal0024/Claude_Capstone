@@ -1,6 +1,6 @@
 # Design Review: EPMCDMETST-75162
 
-Reviewed: `architecture.md` (commit 89f9f5e) against `requirements.md` (commit 5fdb359) and the code in `ecom-project/` and `ecom-front/ecom-catalog-react/`. Reviewer mode: `review`. Mode `record` (agreed decisions) is not yet run.
+Reviewed: `architecture.md` (commit 89f9f5e) against `requirements.md` (commit 5fdb359) and the code in `ecom-project/` and `ecom-front/ecom-catalog-react/`. Reviewer mode: `review`; agreed decisions recorded in mode `record` (see "Agreed design decisions" below; updated architecture commit `ab3dc53`).
 
 Scope of the check: requirement coverage, fit with existing Spring layers and conventions, backend-vs-frontend placement, backward compatibility, and testability. Nothing in `architecture.md` or the code was modified.
 
@@ -71,6 +71,25 @@ Recommendation column is the reviewer's suggestion to accept or reject; the user
 | OI-1 | n/a | Human decision (F-5, D-5) |
 | OI-2 | `KNOWN-ISSUES.md` absent | Noted, no design impact |
 
+## Agreed design decisions
+
+The user replied "accept recommended" to the proposed decisions: D-1 (not D-1b), D-2, D-3, D-4, D-5, D-6 and D-7 are accepted, all as proposed (none modified). The architect applied them in commit `ab3dc53` (`architecture.md`, new section 14 "Changes after design review"). This reviewer checked section 14 and the affected sections against the decisions; `architecture.md` was not edited by this reviewer.
+
+| Decision | Agreed as | Status | Applied in commit | Verification of `architecture.md` |
+|---|---|---|---|---|
+| D-1 | As proposed (D-1b rejected) | Agreed, applied to architecture; the stage-1 amendment of `requirements.md` (AC-7, FR-10) is recorded in a separate commit (see below) | `ab3dc53` | Section 3 (Frontend), section 11, R1 and traceability FR-10 state the frontend stays out of scope, AC-7 is "contract verified" by `ProductDetailTest`, end-to-end rendering is not demonstrable, and a follow-up Story is needed. Matches. |
+| D-1b | Rejected (widen scope to wire the frontend now) | Rejected | n/a | Section 11 records D-1b as not chosen. Matches. |
+| D-2 | As proposed | Agreed, applied | `ab3dc53` | Sections 4, 5.2, 6.1, 7, 9, 10, R4 and FR-7 traceability say the status code is the contract, `message` appears only if `server.error.include-message=always` is enabled, the property is not added, and tests assert status plus the resolved `ResponseStatusException` reason. Matches. |
+| D-3 | As proposed | Agreed, applied | `ab3dc53` | Sections 6.1, 7, 10 (case 4) and R2 record `GET /api/products/category` 404 to 400 as accepted and pinned by a test; PR Known Limitations to list it. Matches. |
+| D-4 | As proposed | Agreed, applied | `ab3dc53` | Section 10 has `@DirtiesContext(AFTER_CLASS)`, test-owned data and saved ids, no duplication of existing tests, and the explicit case list plus service cases. Matches. |
+| D-5 | As proposed (human action) | Agreed; OPEN human action, no design change. The human must decide the authoritative Epic for OI-1 (EPMCDMETST-67215 per Epic Link vs EPMCDMETST-75137 per "is a story of" link) before the PR / Jira-link step. | `ab3dc53` (noted as n/a) | Section 14 records it as a human action with no architecture change. Matches. |
+| D-6 | As proposed | Agreed, applied | `ab3dc53` | R5 reworded; hardcoded `localhost:8080` noted in section 11 (observation 3) for the follow-up Story. Matches. |
+| D-7 | As proposed | Agreed, no change needed | `ab3dc53` (noted as n/a) | Section 14 confirms the core design and test placement. Matches. |
+
+Cosmetic note (not a finding, no design impact): section 10 of `architecture.md` repeats the "Coverage: 85% threshold" bullet twice (lines 192 and 193). It may be tidied by the architect; it does not affect any decision.
+
+Related artifact change: per D-1, a clearly labelled "Stage-1 amendment" note was added to `requirements.md` restating AC-7 as "contract verified" and clarifying FR-10. No other requirement text was changed.
+
 ## Verdict
 
-APPROVED WITH CHANGES. No BLOCKER. The design may proceed to implementation planning once the user decides D-1 (scope of AC-7) and the architecture is updated for D-1 to D-4 and D-6 as agreed. Final verdict will be set in `record` mode after the user's decisions.
+APPROVED WITH CHANGES. No BLOCKER was raised. All agreed changes (D-1 to D-4, D-6, D-7) are applied in `architecture.md` (commit `ab3dc53`) and the D-1 stage-1 amendment is recorded in `requirements.md`. The design may proceed to implementation planning (Gate 3). One human action remains open and does not block planning: D-5, resolve the Epic ambiguity OI-1 before the PR / Jira-link step. Known limitation carried forward: AC-7 is verified at contract level only; the frontend follow-up Story is required for end-to-end rendering.
