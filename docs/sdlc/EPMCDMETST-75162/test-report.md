@@ -190,3 +190,10 @@ Command: `.\mvnw.cmd clean verify` in `ecom-project/` (Hibernate SQL logging omi
 ```
 
 JaCoCo CSV totals (summed from `target/site/jacoco/jacoco.csv`): lines covered 108, missed 22; branches covered 10, missed 0; instructions covered 803, missed 53; methods covered 37, missed 7.
+
+## 10. Human ruling (Step 7 gate)
+
+Recorded after the human replied `2, EPMCDMETST-75137` to the Step 7 gate.
+
+1. **Coverage gate (DEF-1): option 2, recorded exception.** The human accepts the module-wide line coverage of 83.08% (108/130) against the 85% threshold (3 lines short) for this Story. All 22 missed lines are pre-existing (`Product` 10, `Category` 10, `EcomProjectApplication` 2), and the Story's own code (`ProductController.getProductById`, `ProductService.getProductById`) is 100% covered. No remediation tests are added, there is no `pom.xml` change and no JaCoCo `check` goal. The gate is still not met as measured; it is accepted by exception and listed under Known Limitations in the PR. DEF-1 is accepted under this exception, not fixed.
+2. **D-5 (Epic traceability) resolved.** The human confirmed `EPMCDMETST-75137` as the authoritative Epic for traceability (not `EPMCDMETST-67215`). The Jira Epic Link field and all other Jira fields are not changed.
