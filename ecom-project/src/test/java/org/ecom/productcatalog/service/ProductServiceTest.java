@@ -9,9 +9,11 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertSame;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
@@ -52,5 +54,23 @@ class ProductServiceTest {
         List<Product> list = List.of(new Product());
         when(repo.findByCategoryId(3L)).thenReturn(list);
         assertEquals(list, service.getProductByCategory(3L));
+    }
+
+    @Test
+    void getProductByIdReturnsProductWhenPresent() {
+        Product product = new Product();
+        when(repo.findById(5L)).thenReturn(Optional.of(product));
+        Optional<Product> result = service.getProductById(5L);
+        assertTrue(result.isPresent());
+        assertSame(product, result.get());
+        verify(repo).findById(5L);
+    }
+
+    @Test
+    void getProductByIdReturnsEmptyWhenAbsent() {
+        when(repo.findById(999999L)).thenReturn(Optional.empty());
+        Optional<Product> result = service.getProductById(999999L);
+        assertTrue(result.isEmpty());
+        verify(repo).findById(999999L);
     }
 }
