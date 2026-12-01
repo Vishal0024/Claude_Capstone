@@ -112,4 +112,10 @@ class ProductDetailTest {
                 .andExpect(jsonPath("$").isArray())
                 .andExpect(jsonPath("$[?(@.id == " + savedProductId + ")]").isNotEmpty());
     }
+
+    @Test
+    void trailingSlashIsNotRoutedToIdMapping() throws Exception {
+        // Spring 6 does not match trailing slashes: /api/products/ is neither the list nor {id}.
+        mvc.perform(get("/api/products/")).andExpect(status().isNotFound());
+    }
 }
