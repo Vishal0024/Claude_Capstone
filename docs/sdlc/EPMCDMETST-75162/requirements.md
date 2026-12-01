@@ -92,3 +92,10 @@ Feature: Product details API
 - **OI-1 (Epic relationship ambiguous)**: Jira "Epic Link" (`customfield_14500`) is `EPMCDMETST-67215`, but the issue link "is a story of" points to EPMCDMETST-75137 (Epic "Product Details API (GET /api/products/{id})"). It is unclear which Epic is authoritative. Pipeline artifacts cite only EPMCDMETST-75162 for traceability. Needs a human decision if Epic traceability matters.
 - **OI-2**: `docs/KNOWN-ISSUES.md`: Not Found.
 - No other open questions.
+
+## Stage-1 Amendment (from design review decision D-1)
+
+Added after design review (`design-review.md`, decision D-1, accepted by the user; D-1b rejected). This amendment only restates AC-7 and clarifies FR-10. All other requirement text above is unchanged.
+
+- **AC-7 (restated)**: Contract verified by `ProductDetailTest` (asserts every field and status `ProductDetail.jsx` reads); end-to-end rendering not demonstrable in this Story.
+- **FR-10 (clarified)**: The frontend is out of scope for this Story. The backend contract (200 with the Product JSON fields in FR-3, 404 for an unknown id) is what this Story delivers and verifies. A follow-up Story is needed for the `react-router-dom` dependency, routing, a link from the catalog to the product page, and an e2e test.
