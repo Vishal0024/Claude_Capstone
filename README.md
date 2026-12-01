@@ -32,6 +32,24 @@ The response is a paged envelope rather than a bare array. The React front end c
 
 ---
 
+## Product detail
+
+`GET /api/products/{id}` returns a single product (id, name, description, price, imageUrl, category).
+
+| Request | Response |
+|---|---|
+| existing id | `200` with the product object |
+| valid number with no product (for example `0`, `-1`, `999999`) | `404` |
+| non-numeric id or a value outside the `long` range (for example `abc`, `1.5`) | `400` |
+
+```bash
+curl "http://localhost:8080/api/products/1"
+```
+
+This is a backend endpoint only. The React front end does not route to a product detail page yet.
+
+---
+
 ## Screenshots
 
 ### Product Catalog Website
